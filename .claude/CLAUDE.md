@@ -23,8 +23,6 @@ A Kubernetes operator for managing [Lakekeeper](https://docs.lakekeeper.io/) —
 
 ## Project conventions
 
-Operator-specific rules that the generic skills above do not encode:
-
 - **Scaffold with the `operator-sdk` CLI** for new APIs / controllers / webhooks — never hand-create files under `api/` or `internal/controller/`. Run `make manifests generate` after any API type change.
 - **Validate, don't provision.** The operator only checks that user-provided Secrets / ConfigMaps exist; it never creates them. External dependencies (Postgres, Vault, OpenFGA) are out of scope.
 - **Generic field names** in CRD specs — `database` not `postgres`, `secretStore` not `vault`.
@@ -36,34 +34,14 @@ Operator-specific rules that the generic skills above do not encode:
 <!-- team-init: managed sections -->
 <!-- Safe to re-run /team-init to update this block; do not edit by hand. -->
 
-## Discipline
-
-The following marketplace skills are part of this team's working
-agreement. Their descriptions auto-trigger on relevant phrasing;
-the imperative directives below are intentional belt-and-braces team
-policy and duplicate the auto-trigger on purpose.
-
-- Actively invoke `dev-discipline:technical-writing-discipline` whenever drafting or editing project-internal or user-facing prose (READMEs, ADRs, runbooks, release notes).
-- Actively invoke `dev-discipline:tdd-bdd` whenever starting implementation work that involves writing or modifying tests.
-- Actively invoke `dev-discipline:e2e-testing` when designing E2E test scope or organising integration / E2E tests. Pairs with `k8s-operator-dev:e2e-testing` on operator repos (strategy layer + framework mechanics).
-- Actively invoke `go-dev:go-idioms` when writing or reviewing Go code.
-- Actively invoke `k8s-operator-dev:operator-architecture` for pre-implementation design decisions on CRDs, multi-tenancy, and external-dependency boundaries.
-- Actively invoke `k8s-operator-dev:operator-sdk-patterns` when implementing reconcilers, finalizers, status writes, or owner references.
-- Actively invoke `k8s-operator-dev:ginkgo-test-contexts` when writing Ginkgo tests for controllers — separate unit specs from envtest-backed integration specs.
-- Actively invoke `k8s-operator-dev:e2e-testing` when writing real-cluster end-to-end tests against the operator.
-- Actively invoke `platform-engineering:helm-charts` when authoring or modifying Helm charts shipped from this repo.
-- Actively invoke `platform-engineering:ci-cd-pipelines` when authoring or modifying GitHub Actions workflows.
-- Actively invoke `platform-engineering:release-automation` when changing release tooling, changelog generation, or tag-driven publish flows.
-- Actively invoke `lakekeeper-knowledge:lakekeeper-concepts` whenever reasoning about Lakekeeper entities (Server / Project / Warehouse / Namespace / Role) or the Management API surface.
-
 ## Commits and branches
 
 - **Commit messages**: Conventional Commits — `<type>(<scope>): <subject>`.
   Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`,
   `build`, `perf`. Scope is the package or component the commit
   primarily touches.
-- **Branch names**: `user/type/name` — e.g.
-  `<user>/feat/operator-finalizer`, `<user>/fix/helm-values-bug`.
+- **Branch names**: `<type>/<name>` — e.g. `feat/operator-finalizer`,
+  `fix/helm-values-bug`.
 
 ## Personal vs team rules
 
